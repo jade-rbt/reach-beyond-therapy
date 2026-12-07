@@ -197,73 +197,11 @@ src="https://www.facebook.com/tr?id=1515767596673434&ev=PageView&noscript=1"
         </div>
       </div>
 
-      <p style="text-align:center; font-size:1.1rem; font-weight:600; color:var(--heading); margin-bottom:3rem;">Want to see what your insurance would cover? <a href="#insurance-check" style="color:var(--gold);">Fill out the form here &rarr;</a></p>
+      <p style="text-align:center; font-size:1.1rem; font-weight:600; color:var(--heading); margin-bottom:3rem;">Want to see what your insurance would cover? <a href="contact.html#contact-form" style="color:var(--gold);">Fill out the form here &rarr;</a></p>
 
       <div style="background:var(--white); border-radius:var(--radius); box-shadow:var(--shadow-sm); padding:2rem; max-width:680px; margin:0 auto;">
         <h3 style="font-size:1rem; margin-bottom:0.5rem;">Flexible Payment Options</h3>
         <p style="color:var(--text-muted); margin-bottom:0;">We accept all major credit cards (Amex, Discover, Visa), Venmo, Zelle, and Flexible Spending Accounts (FSA) or Health Savings Accounts (HSA).</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- INSURANCE VERIFICATION FORM -->
-  <section class="section" id="insurance-check">
-    <div class="container">
-      <div style="max-width:580px; margin:0 auto; text-align:center;">
-        <span class="eyebrow">Free Benefits Check</span>
-        <h2>Want to See What Your Insurance Would Cover?</h2>
-        <div class="divider divider--center"></div>
-        <p style="color:var(--text-muted); margin-bottom:2.5rem;">Fill in the details below and we'll run a courtesy verification check on your out-of-network benefits — no commitment required.</p>
-        <form id="insurance-form" action="https://formspree.io/f/mzdlleda" method="POST" style="text-align:left;">
-          <input type="hidden" name="_subject" value="Insurance Verification Request — Pricing Page" />
-
-          <p style="font-weight:600; color:var(--heading); margin-bottom:0.75rem;">Name</p>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem;">
-            <div class="form-group">
-              <label for="ins-first-name">First Name <span style="color:var(--gold);">*</span></label>
-              <input type="text" id="ins-first-name" name="first_name" required />
-            </div>
-            <div class="form-group">
-              <label for="ins-last-name">Last Name <span style="color:var(--gold);">*</span></label>
-              <input type="text" id="ins-last-name" name="last_name" required />
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="ins-email">Email <span style="color:var(--gold);">*</span></label>
-            <input type="email" id="ins-email" name="email" required placeholder="your@email.com" />
-          </div>
-
-          <div class="form-group" style="display:flex; align-items:center; gap:0.6rem; margin-bottom:1.25rem;">
-            <input type="checkbox" id="ins-newsletter" name="newsletter" value="yes" checked style="width:auto; margin:0; accent-color:var(--gold);" />
-            <label for="ins-newsletter" style="margin:0; font-weight:400; cursor:pointer;">Sign up for news and updates</label>
-          </div>
-
-          <div class="form-group">
-            <label for="ins-name">Insurance Name <span style="color:var(--gold);">*</span></label>
-            <p style="font-size:0.82rem; color:var(--text-muted); margin:-0.25rem 0 0.4rem;">Must be a PPO plan or Medicare Part B</p>
-            <input type="text" id="ins-name" name="insurance_name" required placeholder="ie. Cigna, BCBS, UHC, etc" />
-          </div>
-
-          <div class="form-group">
-            <label for="ins-subscriber">Primary Subscriber <span style="color:var(--gold);">*</span></label>
-            <select id="ins-subscriber" name="primary_subscriber" required>
-              <option value="" disabled selected>Select an option</option>
-              <option value="Self">Self</option>
-              <option value="Spouse/Partner">Spouse / Partner</option>
-              <option value="Parent/Guardian">Parent / Guardian</option>
-              <option value="Other">Other</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="ins-referral">Physician / Referral Source</label>
-            <input type="text" id="ins-referral" name="referral_source" placeholder="Name of referring doctor or clinic (if any)" />
-          </div>
-
-          <button type="submit" class="btn btn--primary" style="width:100%; justify-content:center; margin-top:0.5rem;">Check My Benefits</button>
-          <p id="ins-success" style="display:none; color:var(--gold); text-align:center; margin-top:1rem; font-weight:600;">Thanks! We'll be in touch shortly with your benefits information.</p>
-        </form>
       </div>
     </div>
   </section>
@@ -389,23 +327,5 @@ src="https://www.facebook.com/tr?id=1515767596673434&ev=PageView&noscript=1"
   }
   </script>
   <script src="{{ site.baseurl }}/js/main.js"></script>
-  <script>
-    var insForm = document.getElementById('insurance-form');
-    if (insForm) {
-      insForm.addEventListener('submit', function(e) {
-        e.preventDefault();
-        fetch(insForm.action, {
-          method: 'POST',
-          body: new FormData(insForm),
-          headers: { 'Accept': 'application/json' }
-        }).then(function(r) {
-          if (r.ok) {
-            insForm.reset();
-            document.getElementById('ins-success').style.display = 'block';
-          }
-        });
-      });
-    }
-  </script>
 </body>
 </html>
